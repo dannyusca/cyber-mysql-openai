@@ -44,9 +44,11 @@ await agent.ask("¿y el mes pasado?", { conversationId }); // continúa la conve
 En lugar de escribir la configuración a mano, deja que te pregunte:
 
 ```bash
-npx cyber-mysql-openai-init                 # interactivo
-npx cyber-mysql-openai-init --analyze       # además lee los NOMBRES de tablas y columnas de tu base (DB_* del .env)
+npx -p cyber-mysql-openai cyber-mysql-openai-init                 # interactivo
+npx -p cyber-mysql-openai cyber-mysql-openai-init --analyze       # además lee los NOMBRES de tablas y columnas de tu base (DB_* del .env)
 ```
+
+> `npx -p cyber-mysql-openai <comando>` funciona sin instalar nada. Si el paquete ya está instalado en tu proyecto, puedes omitir `-p cyber-mysql-openai`.
 
 Hace preguntas sobre tu negocio (tipo, qué hace, glosario, reglas, tablas y columnas privadas, datos personales, proveedor y modelo, preguntas frecuentes con su SQL, cambios con aprobación) y genera:
 
@@ -64,9 +66,9 @@ Opciones: `--format ts|json`, `--lang es|en`, `--template generic|retail|restaur
 Probar lo generado (JSON):
 
 ```bash
-npx cyber-mysql-openai-ask --config cyber-agent.config.json "¿Cuántas ventas hubo ayer?"   # una pregunta
-npx cyber-mysql-openai-ask --config cyber-agent.config.json                                 # chat interactivo
-npx cyber-mysql-openai-mcp --config cyber-agent.config.json                                 # como servidor MCP (stdio)
+npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json "¿Cuántas ventas hubo ayer?"   # una pregunta
+npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json                                 # chat interactivo
+npx -p cyber-mysql-openai cyber-mysql-openai-mcp --config cyber-agent.config.json                                 # como servidor MCP (stdio)
 ```
 
 ```ts
@@ -298,7 +300,7 @@ await mcp.listen(3333);        // http://127.0.0.1:3333/mcp  (Bearer token oblig
 // o: await mcp.serveStdio();  // para Claude Desktop / Cursor
 ```
 
-CLI sin escribir código: `npx cyber-mysql-openai-mcp` (stdio) o `--http`. Con la configuración que genera el wizard: `npx cyber-mysql-openai-mcp --config cyber-agent.config.json`. Con variables de entorno: Variables: `DB_*`, `ALLOW_TABLES`, `DENY_TABLES`, `DENY_COLUMNS`, `REDACT_PII=true|mask`, `MCP_WRITES`, `MCP_WRITE_TABLES`, `MCP_TOKEN`, `MCP_PORT`.
+CLI sin escribir código: `npx -p cyber-mysql-openai cyber-mysql-openai-mcp` (stdio) o `--http`. Con la configuración que genera el wizard: `npx -p cyber-mysql-openai cyber-mysql-openai-mcp --config cyber-agent.config.json`. Con variables de entorno: Variables: `DB_*`, `ALLOW_TABLES`, `DENY_TABLES`, `DENY_COLUMNS`, `REDACT_PII=true|mask`, `MCP_WRITES`, `MCP_WRITE_TABLES`, `MCP_TOKEN`, `MCP_PORT`.
 
 Seguro por defecto: solo lectura, HTTP solo con token, escucha solo en `127.0.0.1`.
 
@@ -386,7 +388,7 @@ REDACT_PII=true node scripts/try-agent.js        # con protección de datos pers
 TRY_WRITES=true TRY_WRITE_TABLES=tabla_de_prueba node scripts/try-agent.js   # cambios (solo en una tabla de PRUEBA)
 ```
 
-Con los archivos del wizard: `npx cyber-mysql-openai-ask --config cyber-agent.config.json` (sin `npm run build`, ya instalado el paquete).
+Con los archivos del wizard: `npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json` (sin `npm run build`, ya instalado el paquete).
 
 Variables útiles en el `.env` (no se sube): `GEMINI_API_KEY`, `GEMINI_MODEL`, `AGENT_PROVIDER`, `GEMINI_TIMEOUT_MS`, `DB_*`.
 

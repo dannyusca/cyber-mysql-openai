@@ -378,14 +378,14 @@ export function renderGuide(a: InitAnswers, analysis?: SchemaAnalysis): string {
   ));
   out.push(L("2. Copia `cyber-agent.env.example` a `.env` y rellénalo. Asegúrate de que `.env` está en `.gitignore`.", "2. Copy `cyber-agent.env.example` to `.env` and fill it in. Make sure `.env` is in `.gitignore`."));
   if (a.format === "json") {
-    out.push(L("3. Prueba por consola:", "3. Try it from the console:"), "", "```bash", `npx cyber-mysql-openai-ask --config ${CONFIG_JSON} "${a.faqs[0]?.question || L("¿Cuántas tablas hay?", "How many tables are there?")}"`, `npx cyber-mysql-openai-ask --config ${CONFIG_JSON}   # ${L("chat interactivo", "interactive chat")}`, "```", "");
+    out.push(L("3. Prueba por consola:", "3. Try it from the console:"), "", "```bash", `npx -p cyber-mysql-openai cyber-mysql-openai-ask --config ${CONFIG_JSON} "${a.faqs[0]?.question || L("¿Cuántas tablas hay?", "How many tables are there?")}"`, `npx -p cyber-mysql-openai cyber-mysql-openai-ask --config ${CONFIG_JSON}   # ${L("chat interactivo", "interactive chat")}`, "```", "");
     out.push(L("4. Úsalo en tu código:", "4. Use it in your code:"), "", "```ts", `import { CyberAgent, loadConfigFile } from "cyber-mysql-openai";`, `import "dotenv/config";`, ``, `const agent = new CyberAgent(loadConfigFile("${CONFIG_JSON}"));`, `const r = await agent.ask("${a.faqs[0]?.question || "..."}");`, "```", "");
     out.push(L("5. Para que la respuesta se escriba poco a poco (streaming):", "5. To have the answer written live (streaming):"), "", "```ts", `for await (const e of agent.askStream("${a.faqs[0]?.question || "..."}")) {`, `  if (e.type === "text") process.stdout.write(e.delta);`, `}`, "```", "");
   } else {
     out.push(L("3. Impórtalo donde lo necesites:", "3. Import it where you need it:"), "", "```ts", `import { agent } from "./cyber-agent";`, `const r = await agent.ask("${a.faqs[0]?.question || "..."}");`, `console.log(r.answer);`, "```", "");
   }
   out.push(`### ${L("Usarlo desde Claude Desktop, Cursor u otros clientes MCP", "Use it from Claude Desktop, Cursor or other MCP clients")}`, "");
-  out.push("```json", JSON.stringify({ mcpServers: { "mi-asistente": { command: "npx", args: ["cyber-mysql-openai-mcp", "--config", `/ruta/absoluta/${CONFIG_JSON}`], env: { DB_HOST: "", DB_USER: "", DB_PASSWORD: "", DB_DATABASE: "" } } } }, null, 2), "```", "");
+  out.push("```json", JSON.stringify({ mcpServers: { "mi-asistente": { command: "npx", args: ["-y", "-p", "cyber-mysql-openai", "cyber-mysql-openai-mcp", "--config", `/ruta/absoluta/${CONFIG_JSON}`], env: { DB_HOST: "", DB_USER: "", DB_PASSWORD: "", DB_DATABASE: "" } } } }, null, 2), "```", "");
   if (a.format === "ts") out.push(L(`> El CLI MCP lee archivos JSON. Para un config en TS, usa \`new CyberMcpServer(agent).serveStdio()\` (ver la guía).`, `> The MCP CLI reads JSON files. For a TS config use \`new CyberMcpServer(agent).serveStdio()\` (see the guide).`), "");
 
   out.push(`## 4. ${L("Qué te falta para que responda mejor", "What is left to answer better")}`, "");

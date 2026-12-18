@@ -55,6 +55,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Trusted Publishing (OIDC) necesita npm >= 11.5.1; Node 22 trae uno más viejo.
+      - name: Update npm (needed for Trusted Publishing)
+        run: npm install -g npm@^11.5.1
+
+      # Si el paquete tiene configurado un Trusted Publisher en npmjs.com (repo + este workflow),
+      # npm publica con OIDC y no usa ningún token. NPM_TOKEN queda solo como respaldo mientras
+      # no esté configurado: cuando lo esté, borra la línea `env` y el secret.
       - name: Publish to npm with provenance
         run: npm publish --provenance --access public
         env:

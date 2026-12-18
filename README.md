@@ -479,14 +479,16 @@ OpenAI and Gemini stream natively; breaking out of the loop (or passing an `Abor
 Not sure how to configure it for your business? Let the wizard ask you:
 
 ```bash
-npx cyber-mysql-openai-init             # add --analyze to also read table/column NAMES from your DB
+npx -p cyber-mysql-openai cyber-mysql-openai-init             # add --analyze to also read table/column NAMES from your DB
 ```
+
+> `npx -p cyber-mysql-openai <command>` works without installing anything. If the package is already installed in your project you can drop the `-p cyber-mysql-openai` part.
 
 It asks about your business (type, glossary, rules, private tables, personal data, provider/model, frequent questions) and generates your config as **JSON or TypeScript** (your choice), a `.env` example (it never asks for or writes API keys), a `cyber-agent.evals.json` and an `ASISTENTE.md` report with what you decided and what is still missing. Then:
 
 ```bash
-npx cyber-mysql-openai-ask --config cyber-agent.config.json "How many sales yesterday?"
-npx cyber-mysql-openai-mcp --config cyber-agent.config.json    # as an MCP server
+npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json "How many sales yesterday?"
+npx -p cyber-mysql-openai cyber-mysql-openai-mcp --config cyber-agent.config.json    # as an MCP server
 ```
 
 Examples from basic to advanced: [`examples/agent-1-basico.ts`](examples/agent-1-basico.ts) → [`agent-4-avanzado.ts`](examples/agent-4-avanzado.ts).
@@ -530,11 +532,11 @@ The base prompt only holds the essential rules (data only from tools, never inve
 ### CLI
 
 ```bash
-DB_HOST=localhost DB_USER=ro DB_PASSWORD=*** DB_DATABASE=shop npx cyber-mysql-openai-mcp          # stdio
-MCP_TOKEN=secret DB_DATABASE=shop npx cyber-mysql-openai-mcp --http                              # http://127.0.0.1:3333/mcp
+DB_HOST=localhost DB_USER=ro DB_PASSWORD=*** DB_DATABASE=shop npx -p cyber-mysql-openai cyber-mysql-openai-mcp          # stdio
+MCP_TOKEN=secret DB_DATABASE=shop npx -p cyber-mysql-openai cyber-mysql-openai-mcp --http                              # http://127.0.0.1:3333/mcp
 ```
 
-Claude Desktop: `{ "mcpServers": { "shop": { "command": "npx", "args": ["cyber-mysql-openai-mcp"], "env": { "DB_DATABASE": "shop", "DB_USER": "ro", "DB_PASSWORD": "***" } } } }`
+Claude Desktop: `{ "mcpServers": { "shop": { "command": "npx", "args": ["-y", "-p", "cyber-mysql-openai", "cyber-mysql-openai-mcp"], "env": { "DB_DATABASE": "shop", "DB_USER": "ro", "DB_PASSWORD": "***" } } } }`
 
 Gemini needs the optional package: `npm install @google/genai`. Full example: [`examples/agent-mcp-usage.ts`](examples/agent-mcp-usage.ts).
 

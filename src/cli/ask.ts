@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // src/cli/ask.ts
 // Prueba el asistente desde la consola con un archivo de configuración:
-//   npx cyber-mysql-openai-ask --config cyber-agent.config.json "¿Cuánto vendimos ayer?"
-//   npx cyber-mysql-openai-ask --config cyber-agent.config.json        (chat interactivo)
+//   npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json "¿Cuánto vendimos ayer?"
+//   npx -p cyber-mysql-openai cyber-mysql-openai-ask --config cyber-agent.config.json        (chat interactivo)
 import { createInterface } from "readline/promises";
 import { CyberAgent } from "../assistant/agent";
 import { loadConfigFile } from "../assistant/configFile";

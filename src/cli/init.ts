@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // src/cli/init.ts
-// Wizard de configuración: `npx cyber-mysql-openai-init`
+// Wizard de configuración: `npx -p cyber-mysql-openai cyber-mysql-openai-init`
 // Hace preguntas sobre tu negocio y genera la configuración (JSON o TS), un .env de ejemplo y un ASISTENTE.md.
 // No pide ni guarda claves. Con --analyze lee SOLO metadatos de la base (nombres de tablas y columnas).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
@@ -14,7 +14,7 @@ import {
 const HELP = `cyber-mysql-openai-init — asistente de configuración / configuration wizard
 
 Usage:
-  npx cyber-mysql-openai-init [options]
+  npx -p cyber-mysql-openai cyber-mysql-openai-init [options]
 
 Options:
   --format ts|json      Config format (asked if omitted)

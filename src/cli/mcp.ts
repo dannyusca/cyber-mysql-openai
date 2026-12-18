@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // src/cli/mcp.ts
-// Servidor MCP listo para usar: `npx cyber-mysql-openai-mcp` (stdio) o con --http.
+// Servidor MCP listo para usar: `npx -p cyber-mysql-openai cyber-mysql-openai-mcp` (stdio) o con --http.
 // Configuración por variables de entorno (ver README). Nunca imprime en stdout: lo usa el protocolo.
 import { CyberAgent } from "../assistant/agent";
 import { CyberMcpServer } from "../assistant/mcpTransport";

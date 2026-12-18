@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1] - 2026-12-18
+
+### Security
+
+- **Vulnerabilidades de dependencias corregidas (`npm audit`: 0).** `zod` 3.25 → **4.6** (denegación de servicio por memoria al validar colecciones enormes, GHSA-mrhx-c7xc-m3w5), `openai` 5 → **6** (necesario para aceptar zod 4; se evitó la 7 porque exige Node 22) y `cross-spawn` (inyección de comandos en Windows, vía el SDK de MCP). Para las dependencias de desarrollo (`glob` y `minimatch`, usados por Jest) se fijaron versiones corregidas con `overrides`.
+
+### Fixed
+
+- **Documentación de los comandos `npx`**: `npx cyber-mysql-openai-init` solo funciona si el paquete ya está instalado; sin instalar, `npx` busca un paquete con ese nombre y da 404. Ahora todo usa `npx -p cyber-mysql-openai <comando>` (README, guía, ayuda de los CLI, `ASISTENTE.md` y la configuración de Claude Desktop).
+
+### Changed
+
+- **Publicación con Trusted Publishing**: el workflow actualiza npm (>= 11.5.1) para poder publicar por OIDC sin token una vez configurado el Trusted Publisher en npmjs.com. `NPM_TOKEN` queda como respaldo mientras tanto.
+- Si usas `writes.actions` con tu propio `zod` 3, sigue funcionando (el SDK de MCP acepta zod 3 y 4); la librería usa zod 4 internamente.
+
 ## [0.5.0] - 2026-12-18
 
 ### Added

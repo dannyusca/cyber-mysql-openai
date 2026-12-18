@@ -70,6 +70,8 @@ describe("generated files", () => {
     expect(es).toContain("`sales.status_id`");
     expect(es).toContain("`sessions`");
     expect(es).toContain("access.redact");
+    expect(es).toContain("npx -p cyber-mysql-openai cyber-mysql-openai-ask"); // npx sin instalar necesita -p
+    expect(es).toContain('"-p", "cyber-mysql-openai", "cyber-mysql-openai-mcp"');
     const en = renderGuide(normalizeAnswers({ language: "en" }), analysis);
     expect(en).toContain("What is left to answer better");
   });
