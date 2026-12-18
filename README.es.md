@@ -521,7 +521,59 @@ MCP_TOKEN=secreto DB_DATABASE=shop npx -p cyber-mysql-openai cyber-mysql-openai-
 
 Claude Desktop: `{ "mcpServers": { "shop": { "command": "npx", "args": ["-y", "-p", "cyber-mysql-openai", "cyber-mysql-openai-mcp"], "env": { "DB_DATABASE": "shop", "DB_USER": "ro", "DB_PASSWORD": "***" } } } }`
 
-Gemini necesita el paquete opcional: `npm install @google/genai`. Ejemplo completo: [`examples/agent-mcp-usage.ts`](examples/agent-mcp-usage.ts).
+### Desplegarlo en tu servidor y conectarlo a Claude, Cursor o Gemini
+
+Con el servidor MCP corriendo en tu propio servidor, los clientes se conectan por **HTTP con un token**.
+
+**1. En el servidor** (con un usuario MySQL de solo `SELECT` y un token largo):
+
+```bash
+openssl rand -hex 32     # este es tu MCP_TOKEN: guárdalo como una contraseña
+
+MCP_TOKEN=<tu-token> MCP_PORT=3333 \
+DB_HOST=localhost DB_USER=ro DB_PASSWORD=*** DB_DATABASE=tu_base \
+npx -p cyber-mysql-openai cyber-mysql-openai-mcp --http --config cyber-agent.config.json
+```
+
+Escucha en `127.0.0.1:3333/mcp` y se niega a abrirse fuera de localhost sin `MCP_TOKEN`. Para dejarlo siempre encendido usa `pm2` o Docker, con las variables en su entorno.
+
+**2. HTTPS delante (obligatorio).** El servidor **no trae TLS**: sin HTTPS el token viajaría en claro. Con nginx + Certbot, dejando el MCP en `127.0.0.1`:
+
+```nginx
+location /mcp {
+  proxy_pass http://127.0.0.1:3333/mcp;
+  proxy_http_version 1.1;
+  proxy_buffering off;          # necesario para el streaming
+  proxy_read_timeout 300s;
+}
+```
+
+**3. Conectar el cliente** (URL de ejemplo: `https://mcp.tudominio.com/mcp`):
+
+| Cliente | Cómo |
+|---|---|
+| **Claude Code** | `claude mcp add --transport http datos https://mcp.tudominio.com/mcp --header "Authorization: Bearer TU_TOKEN"` |
+| **Cursor** | `~/.cursor/mcp.json`: `{ "mcpServers": { "datos": { "url": "https://mcp.tudominio.com/mcp", "headers": { "Authorization": "Bearer TU_TOKEN" } } } }` |
+| **Gemini CLI** | `~/.gemini/settings.json`: `{ "mcpServers": { "datos": { "httpUrl": "https://mcp.tudominio.com/mcp", "headers": { "Authorization": "Bearer TU_TOKEN" } } } }` |
+| **Claude Desktop** | Su archivo solo lanza comandos locales; para un servidor remoto usa el puente `mcp-remote`: `{ "mcpServers": { "datos": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.tudominio.com/mcp", "--header", "Authorization: Bearer TU_TOKEN"] } } }` |
+
+> Probamos el servidor (401 sin token; saludo MCP correcto con token). Los formatos de configuración de cada cliente son los habituales, pero **cambian entre versiones**: confírmalos en la documentación del cliente. Los conectores personalizados de Claude en la web suelen esperar OAuth o ninguna autenticación, no un token fijo: puede que no sirvan con este servidor.
+> La API de Gemini (no la CLI) no se conecta sola a un MCP remoto: desde tu backend usa `CyberAgent` directamente.
+
+**4. Probar que está vivo:**
+
+```bash
+curl -s -X POST https://mcp.tudominio.com/mcp \
+  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+  -H 'Authorization: Bearer TU_TOKEN' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}'
+```
+
+Sin la cabecera `Authorization` debe responder `401`.
+
+**Seguridad:** quien tenga el token puede consultar tu base: trátalo como una contraseña y usa `redact: true` si hay datos de personas. Deja las escrituras apagadas (`exposeWrites` es falso por defecto). Un token compartido no da permisos distintos por usuario: para eso usa `CyberMcpServer` en código con tu propia autenticación y `access.views`.
+
+Gemini funciona sin instalar nada extra (HTTPS directo, sin SDK). El paquete opcional `@google/genai` solo hace falta si usas `api: "interactions"`. Ejemplo completo: [`examples/agent-mcp-usage.ts`](examples/agent-mcp-usage.ts).
 
 ---
 
