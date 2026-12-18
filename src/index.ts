@@ -50,3 +50,43 @@ export {
   DEFAULT_LOG_DIRECTORY,
   DEFAULT_QUERY_TIMEOUT,
 } from "./config";
+
+// Asistente premium: agente con MCP (OpenAI/Gemini), servidor MCP expuesto y acciones con aprobación
+export {
+  CyberAgent,
+  AskError,
+  CyberMcpServer,
+  createAssistantServer,
+  OpenAIProvider,
+  GeminiProvider,
+  createProvider,
+  SafeQueryRunner,
+  QueryError,
+  WriteManager,
+  WriteError,
+  analyzeWrite,
+  MemoryProposalStore,
+  isApproval,
+  matchesPhrase,
+  buildInstructions,
+  loadConfigFile,
+  buildConfigFromFile,
+} from "./assistant";
+export type {
+  AssistantConfig,
+  AssistantContext,
+  AssistantLanguage,
+  AskOptions,
+  AskResult,
+  AIProvider,
+  ProviderConfig,
+  AccessConfig,
+  WritesConfig,
+  CustomAction,
+  Proposal,
+  ProposalStore,
+  PromptsConfig,
+  AuditEvent,
+  McpExposeOptions,
+  AssistantConfigFile,
+} from "./assistant";

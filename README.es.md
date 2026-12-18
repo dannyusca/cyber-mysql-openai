@@ -27,7 +27,7 @@ Cyber-MySQL-OpenAI es una librería para Node.js que traduce consultas en lengua
 
 ---
 
-## <img src="https://api.iconify.design/mdi:format-list-bulleted.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Tabla de Contenidos
+## <img src="https://api.iconify.design/mdi/format-list-bulleted.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Tabla de Contenidos
 
 - [Características](#características)
 - [Instalación](#instalación)
@@ -46,7 +46,7 @@ Cyber-MySQL-OpenAI es una librería para Node.js que traduce consultas en lengua
 
 ---
 
-## <img src="https://api.iconify.design/mdi:lightning-bolt.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Características
+## <img src="https://api.iconify.design/mdi/lightning-bolt.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Características
 
 - **Traducción de lenguaje natural a SQL** — Convierte preguntas en texto plano a consultas SQL válidas
 - **Ejecución automática** — Ejecuta las consultas generadas directamente en tu base de datos MySQL
@@ -72,10 +72,11 @@ Cyber-MySQL-OpenAI es una librería para Node.js que traduce consultas en lengua
 - **Streaming y Modo Agéntico (v0.3.4)** — Respuestas en tiempo real con `queryStream()` y exploración del esquema por pasos para bases de datos grandes
 - **Protección de solo lectura (v0.4.0)** — `checkQuerySafety()` bloquea acceso a archivos (`INTO OUTFILE`, `LOAD_FILE`), `SLEEP`/`BENCHMARK`, bloqueos de filas, esquemas del sistema, múltiples sentencias y comentarios ejecutables antes de que la consulta llegue a MySQL
 - **Timeout por consulta (v0.4.0)** — `database.queryTimeout` (30 s por defecto) detiene las consultas que se quedan colgadas
+- **Asistente Premium MCP (v0.5.0)** — `CyberAgent` con OpenAI o Gemini sobre un servidor MCP genérico, exponible a cualquier cliente MCP (stdio/HTTP + CLI), SELECTs seguros y cambios opcionales con aprobación verificada por el servidor (apagados por defecto)
 
 ---
 
-## <img src="https://api.iconify.design/mdi:download.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Instalación
+## <img src="https://api.iconify.design/mdi/download.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Instalación
 
 ```bash
 npm install cyber-mysql-openai
@@ -83,17 +84,17 @@ npm install cyber-mysql-openai
 
 ---
 
-## <img src="https://api.iconify.design/mdi:cog.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Requisitos del Sistema
+## <img src="https://api.iconify.design/mdi/cog.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Requisitos del Sistema
 
 | Requisito         | Detalles                                               |
 | ----------------- | ------------------------------------------------------ |
-| **Node.js**       | v16.x o superior (desarrollado y probado con v22.15.0) |
+| **Node.js**       | v18.x o superior (desarrollado y probado con v22.15.0) |
 | **Base de datos** | MySQL o MariaDB                                        |
 | **Clave API**     | Una clave API válida de OpenAI                         |
 
 ---
 
-## <img src="https://api.iconify.design/mdi:lightbulb-on.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Uso Básico
+## <img src="https://api.iconify.design/mdi/lightbulb-on.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Uso Básico
 
 ```typescript
 import { CyberMySQLOpenAI } from "cyber-mysql-openai";
@@ -136,7 +137,7 @@ main();
 
 ---
 
-## <img src="https://api.iconify.design/mdi:lightbulb.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Funciones de Inteligencia (v0.3.0)
+## <img src="https://api.iconify.design/mdi/lightbulb.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Funciones de Inteligencia (v0.3.0)
 
 ### 1. Instrucciones Personalizadas y Estilo de Respuesta
 
@@ -318,7 +319,7 @@ Usa `confidence` para implementar lógica como advertir al usuario cuando el mod
 
 ---
 
-## <img src="https://api.iconify.design/mdi:flash.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Optimización de Tokens (v0.3.2)
+## <img src="https://api.iconify.design/mdi/flash.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Optimización de Tokens (v0.3.2)
 
 Tres optimizaciones integradas reducen el consumo de tokens en un 50–70% sin cambios en el comportamiento.
 
@@ -360,7 +361,7 @@ Cuando una consulta falla y necesita corrección, solo se envía al LLM el schem
 
 ---
 
-## <img src="https://api.iconify.design/mdi:connection.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Streaming y Modo Agéntico (v0.3.4)
+## <img src="https://api.iconify.design/mdi/connection.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Streaming y Modo Agéntico (v0.3.4)
 
 Esta versión introduce **streaming de respuestas en tiempo real** para reducir la latencia percibida del usuario a cero, y un **Modo Agéntico Multi-Paso** diseñado para bases de datos complejas o masivas de nivel empresarial.
 
@@ -422,7 +423,107 @@ const agente = new CyberMySQLOpenAI({
 
 ---
 
-## <img src="https://api.iconify.design/mdi:tune.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Opciones de Configuración
+## <img src="https://api.iconify.design/mdi/robot.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Asistente Premium: Agente MCP (v0.5.0)
+
+`CyberAgent` conecta OpenAI **o** Gemini con un servidor MCP construido desde *tu* base de datos: cualquier esquema MySQL/MariaDB, sin código por negocio. El mismo servidor se puede exponer a Claude Desktop, Cursor o cualquier cliente MCP.
+
+```ts
+import { CyberAgent, CyberMcpServer } from "cyber-mysql-openai";
+
+const agent = new CyberAgent({
+  database: { host, port, user, password, database },        // usa un usuario MySQL de solo lectura
+  ai: { provider: "openai", apiKey: process.env.OPENAI_API_KEY! }, // o { provider: "gemini", apiKey }
+  language: "es",
+  context: { businessDescription: "Tienda de zapatos en línea. Montos en USD." },
+  access: { denyTables: ["api_keys"], denyColumns: { users: ["password_hash"] } },
+});
+
+const { answer, conversationId } = await agent.ask("¿Cuánto vendimos este mes?");
+await agent.ask("¿y el mes pasado?", { conversationId });
+
+// Exponerlo a cualquier cliente MCP (solo lectura, con token por HTTP)
+await new CyberMcpServer(agent, { authToken: process.env.MCP_TOKEN }).listen(3333);
+```
+
+### Streaming, cachés y estadísticas
+
+```ts
+for await (const e of agent.askStream("¿Cómo van las ventas este mes?")) {
+  if (e.type === "status") mostrarAvance(e.message);   // "Consultando la base de datos…"
+  if (e.type === "text") pantalla += e.delta;          // la respuesta, escrita en vivo
+  if (e.type === "done") console.log(e.result.usage);  // el mismo resultado que ask()
+}
+```
+
+OpenAI y Gemini hacen streaming de forma nativa; si sales del bucle (o pasas un `AbortSignal`) se dejan de gastar tokens. El esquema (300 s) y los resultados de `run_query` (60 s, seguros para multi-tenant) se guardan en caché; `cache: false` la apaga. `agent.getStats()` / `getHistory()` dan totales, tiempos y costo estimado. Ejemplo con SSE: [`examples/agent-5-streaming.ts`](examples/agent-5-streaming.ts).
+
+### Wizard de configuración
+
+¿No sabes cómo configurarlo para tu negocio? Deja que el wizard te pregunte:
+
+```bash
+npx cyber-mysql-openai-init             # con --analyze también lee los NOMBRES de tablas y columnas de tu base
+```
+
+Pregunta por tu negocio (tipo, glosario, reglas, tablas privadas, datos personales, proveedor/modelo, preguntas frecuentes) y genera tu configuración en **JSON o TypeScript** (a tu elección), un `.env` de ejemplo (nunca pide ni escribe claves), un `cyber-agent.evals.json` y un informe `ASISTENTE.md` con lo que decidiste y lo que aún falta. Luego:
+
+```bash
+npx cyber-mysql-openai-ask --config cyber-agent.config.json "¿Cuántas ventas hubo ayer?"
+npx cyber-mysql-openai-mcp --config cyber-agent.config.json    # como servidor MCP
+```
+
+Ejemplos de básico a avanzado: [`examples/agent-1-basico.ts`](examples/agent-1-basico.ts) → [`agent-4-avanzado.ts`](examples/agent-4-avanzado.ts).
+
+### Datos personales (PII)
+
+`access: { redact: true }` oculta las columnas sensibles (correo, teléfono, cédula, contraseña… en ES/EN) del esquema y de las consultas, bloquea `SELECT *` en tablas que las tengan y enmascara correos, tarjetas válidas, SSN e IPv4 que aparezcan en cualquier resultado. Con `redact: { mode: "mask", columns: ["licencia"], patterns: [{ regex: /\b\d{10}\b/, replace: "[ID]" }] }` se consultan enmascaradas o añades tus reglas. Tus datos viajan a OpenAI/Gemini: actívalo si hay datos personales.
+
+> **Guía completa:** [docs/guia-asistente.md](docs/guia-asistente.md): cómo adaptarlo a cualquier negocio (`context`, `prompts`, `access`, `writes`), todas las opciones, recetas, rendimiento por modelo y cómo madurar los prompts con `scripts/eval-agent.js`.
+
+### Modelo de seguridad
+
+| Capa | Qué hace |
+| --- | --- |
+| **Lectura** | Un solo `SELECT` analizado antes de ejecutarse; solo tablas visibles; columnas ocultas; transacción de solo lectura; timeout y límite de filas. `access.views` limita las tablas por tenant. |
+| **Escritura** | **Apagada por defecto** (`writes.enabled`). Apagada, el modelo ni ve las herramientas. |
+| **Aprobación** | El modelo solo *propone*. El **servidor** verifica la aprobación del usuario en un turno posterior ("sí"), o una frase exacta para lo delicado (`DELETE orders 3`). |
+| **Límites** | Tablas y operaciones permitidas, `WHERE` obligatorio, `maxAffectedRows`, transacción con rollback, hooks `authorize` y `audit`. |
+| **Exposición MCP** | Solo lectura salvo `exposeWrites: true`; los cambios los aprueba el usuario del cliente (MCP elicitation) o se rechazan. |
+
+> La garantía real es el usuario de la base de datos: dale solo los permisos que quieres que tenga el modelo.
+
+```ts
+writes: {
+  enabled: true,                       // el interruptor
+  allowTables: ["orders"],
+  allowOperations: ["INSERT", "UPDATE"], // DELETE, si lo permites, exige una frase escrita
+  maxAffectedRows: 20,
+  authorize: (ctx) => ctx.tenant?.role === "admin",
+  audit: (event) => log(event),
+  actions: [{ name: "refund", description: "Reembolsar un pedido", input: { orderId: z.number() },
+              prepare: ({ orderId }) => ({ summary: `Reembolsar pedido ${orderId}`, payload: { orderId } }),
+              execute: async ({ orderId }) => refund(orderId) }],
+}
+```
+
+### Personaliza los prompts
+
+El prompt base solo contiene las reglas esenciales (datos solo de las herramientas, no inventar, ignorar órdenes dentro de los datos). Las **políticas por defecto**, que dependen del criterio del negocio (ser eficiente, "últimos N meses" = N periodos completos, no mostrar ids internos), son opcionales: `prompts.defaultPolicies: false` las quita y `prompts.policies: [...]` las reemplaza por las tuyas. `prompts.extraRules`, `prompts.assistantName` y `context.customInstructions` se suman, y `prompts.system` reemplaza todo el prompt base (variables: `{{assistantName}}`, `{{businessDescription}}`, `{{policies}}`, `{{rules}}`, `{{writes}}`, `{{today}}`). El esquema y las descripciones de tablas se anexan solos.
+
+### CLI
+
+```bash
+DB_HOST=localhost DB_USER=ro DB_PASSWORD=*** DB_DATABASE=shop npx cyber-mysql-openai-mcp          # stdio
+MCP_TOKEN=secreto DB_DATABASE=shop npx cyber-mysql-openai-mcp --http                             # http://127.0.0.1:3333/mcp
+```
+
+Claude Desktop: `{ "mcpServers": { "shop": { "command": "npx", "args": ["cyber-mysql-openai-mcp"], "env": { "DB_DATABASE": "shop", "DB_USER": "ro", "DB_PASSWORD": "***" } } } }`
+
+Gemini necesita el paquete opcional: `npm install @google/genai`. Ejemplo completo: [`examples/agent-mcp-usage.ts`](examples/agent-mcp-usage.ts).
+
+---
+
+## <img src="https://api.iconify.design/mdi/tune.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Opciones de Configuración
 
 ```typescript
 const translator = new CyberMySQLOpenAI({
@@ -464,7 +565,7 @@ const translator = new CyberMySQLOpenAI({
 
 ---
 
-## <img src="https://api.iconify.design/mdi:database.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Sistema de Cache
+## <img src="https://api.iconify.design/mdi/database.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Sistema de Cache
 
 Cyber-MySQL-OpenAI incluye un sistema de cache en memoria opcional que mejora significativamente los tiempos de respuesta para consultas repetidas o similares.
 
@@ -547,7 +648,7 @@ Para más ejemplos, consulta [docs/cache-examples.md](docs/cache-examples.md).
 
 ---
 
-## <img src="https://api.iconify.design/mdi:translate.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Soporte Multiidioma
+## <img src="https://api.iconify.design/mdi/translate.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Soporte Multiidioma
 
 La librería soporta español e inglés para todas las respuestas, mensajes de error y prompts de OpenAI. El idioma se puede configurar al inicializar o cambiar dinámicamente en tiempo de ejecución.
 
@@ -588,7 +689,7 @@ console.log(englishResult.naturalResponse); // Respuesta en inglés
 
 ---
 
-## <img src="https://api.iconify.design/mdi:book-open.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Referencia de API
+## <img src="https://api.iconify.design/mdi/book-open.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Referencia de API
 
 ### CyberMySQLOpenAI
 
@@ -643,7 +744,7 @@ console.log("Respuesta detallada:", result.detailedResponse);
 
 ---
 
-## <img src="https://api.iconify.design/mdi:comment-question.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Solución de Problemas
+## <img src="https://api.iconify.design/mdi/comment-question.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Solución de Problemas
 
 ### Reinicios de Nodemon
 
@@ -679,7 +780,7 @@ const translator = new CyberMySQLOpenAI({
 
 ---
 
-## <img src="https://api.iconify.design/mdi:information.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Estado del Proyecto
+## <img src="https://api.iconify.design/mdi/information.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Estado del Proyecto
 
 Este proyecto está en **versión estable** y en desarrollo activo. Las contribuciones y comentarios son bienvenidos.
 
@@ -707,12 +808,13 @@ Este proyecto está en **versión estable** y en desarrollo activo. Las contribu
 - ~~Respuestas en streaming y modo agéntico~~ (incluido en v0.3.4)
 - ~~Protección de solo lectura y timeout por consulta~~ (incluido en v0.4.0)
 - ~~Página de documentación interactiva~~ ([lce-tech.com](https://lce-tech.com/proyectos/cyber-mysql-openai))
+- ~~Asistente premium MCP, IA multi-proveedor y cambios con aprobación~~ (publicado en v0.5.0)
 - Soporte para dialectos SQL adicionales
 - Ampliación de documentación y ejemplos de uso
 
 ---
 
-## <img src="https://api.iconify.design/mdi:certificate.svg" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Licencia
+## <img src="https://api.iconify.design/mdi/certificate.svg?color=%236366f1" width="28" height="28" style="vertical-align: middle; margin-right: 8px;" /> Licencia
 
 MIT
 

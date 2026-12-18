@@ -88,7 +88,7 @@ REGLAS OBLIGATORIAS:
 
 REGLAS DE OPTIMIZACIÓN:
 6. Prefiere JOINs explícitos (INNER JOIN, LEFT JOIN) sobre subqueries cuando sea posible
-7. Usa aliases descriptivos para tablas y columnas (ej: p.name AS nombre_producto)
+7. Usa aliases descriptivos para tablas y columnas (ej: t.name AS nombre)
 8. Incluye LIMIT cuando la consulta podría devolver muchos registros y el usuario no especifica cantidad
 9. Usa funciones de agregación (SUM, AVG, COUNT) cuando el usuario pida totales, promedios o conteos
 10. Cuando haya ambigüedad, usa el contexto de negocio para tomar la mejor decisión
@@ -106,7 +106,7 @@ INSTRUCCIONES:
 1. Explica qué muestran los resultados de manera simple
 2. Usa un lenguaje amigable y profesional
 3. Si hay múltiples registros, haz un resumen general y destaca los más relevantes
-4. Si hay datos numéricos importantes, menciónalos con formato legible (ej: $1,234.56)
+4. Si hay datos numéricos importantes, menciónalos con formato legible (ej: 1,234.56; usa un símbolo de moneda solo si el contexto de negocio lo indica)
 5. Mantén la respuesta concisa pero informativa
 6. Responde en español
 7. Si el contexto de negocio está disponible, úsalo para dar más significado a los datos
@@ -208,7 +208,7 @@ MANDATORY RULES:
 
 OPTIMIZATION RULES:
 6. Prefer explicit JOINs (INNER JOIN, LEFT JOIN) over subqueries when possible
-7. Use descriptive aliases for tables and columns (e.g: p.name AS product_name)
+7. Use descriptive aliases for tables and columns (e.g: t.name AS name)
 8. Include LIMIT when the query could return many records and the user doesn't specify a quantity
 9. Use aggregate functions (SUM, AVG, COUNT) when the user asks for totals, averages, or counts
 10. When there is ambiguity, use the business context to make the best decision
@@ -226,7 +226,7 @@ INSTRUCTIONS:
 1. Explain what the results show in simple terms
 2. Use friendly and professional language
 3. If there are multiple records, provide a general summary and highlight the most relevant ones
-4. If there are important numerical data, mention them in readable format (e.g: $1,234.56)
+4. If there are important numerical data, mention them in readable format (e.g: 1,234.56; use a currency symbol only if the business context says so)
 5. Keep the response concise but informative
 6. Respond in English
 7. If business context is available, use it to give more meaning to the data

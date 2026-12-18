@@ -42,3 +42,6 @@ temp
 
 # private folder
 private
+
+# evals con datos propios (no se suben)
+scripts/evals.local.json

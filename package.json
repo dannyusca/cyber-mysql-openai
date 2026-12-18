@@ -1,6 +1,6 @@
 {
   "name": "cyber-mysql-openai",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Intelligent natural language to SQL translator with self-correction capabilities using OpenAI and MySQL",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,7 +14,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=16"
+    "node": ">=18"
   },
   "scripts": {
     "build": "rimraf dist && tsc",
@@ -107,7 +107,12 @@
     "enterprise",
     "production-ready",
     "scalable",
-    "reliable"
+    "reliable",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agent",
+    "gemini"
   ],
   "author": "Lobo Cyber EC - <developer.danny.usca@gmail.com> (https://www.linkedin.com/in/danny-usca)",
   "license": "MIT",
@@ -130,10 +135,26 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "dotenv": "^16.6.1",
     "fast-levenshtein": "^3.0.0",
     "mysql2": "^3.24.5",
-    "openai": "^5.23.2"
+    "node-sql-parser": "^5.4.0",
+    "openai": "^5.23.2",
+    "zod": "^3.25.76"
   },
-  "homepage": "https://lce-tech.com/proyectos/cyber-mysql-openai"
+  "homepage": "https://lce-tech.com/proyectos/cyber-mysql-openai",
+  "bin": {
+    "cyber-mysql-openai-mcp": "./dist/cli/mcp.js",
+    "cyber-mysql-openai-init": "./dist/cli/init.js",
+    "cyber-mysql-openai-ask": "./dist/cli/ask.js"
+  },
+  "peerDependencies": {
+    "@google/genai": ">=3.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@google/genai": {
+      "optional": true
+    }
+  }
 }

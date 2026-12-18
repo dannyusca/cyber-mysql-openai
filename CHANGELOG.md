@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-18
+
+### Added
+
+- **Asistente premium con MCP (`CyberAgent`)** — Agente que une la IA con un servidor MCP en memoria de tu base de datos, funciona con **cualquier** esquema MySQL/MariaDB. Herramientas: `list_tables`, `describe_table`, `run_query`; recurso `db://schema` generado desde el esquema real y tu `SchemaContext`. Conversaciones con historial, límites de rondas/herramientas, rate limit por usuario y conteo de tokens.
+- **Multi-proveedor de IA** — `ai: { provider: "openai" | "gemini", ... }` o tu propio `AIProvider`. OpenAI usa la API Responses; Gemini usa la Interactions API con reintento y modelo de respaldo (`@google/genai` es peer dependency opcional).
+- **Servidor MCP expuesto** — `CyberMcpServer` (stdio o HTTP) y CLI `cyber-mysql-openai-mcp` para conectar Claude Desktop, Cursor u otros agentes. Seguro por defecto: solo lectura, HTTP con token Bearer, escucha solo en `127.0.0.1`.
+- **Consulta segura (`SafeQueryRunner`)** — Un solo SELECT analizado con `node-sql-parser`, tablas permitidas/denegadas, columnas ocultas, `access.views` para multi-tenant, transacción de solo lectura, timeout y límite de filas.
+- **Cambios con aprobación (apagados por defecto)** — `writes.enabled` es el interruptor. El modelo solo *propone*; el servidor verifica la aprobación (un "sí" o "yes" en un turno posterior; lo delicado exige una frase exacta como `DELETE orders 3`). SQL de cambio con tablas y operaciones permitidas, `WHERE` obligatorio, máximo de filas y transacción con rollback. Acciones propias (`writes.actions`), hook `authorize` y auditoría (`audit`). En el servidor MCP expuesto la aprobación se pide al usuario del cliente (elicitation).
+- **Protección de datos personales (`access.redact`)** — Oculta del esquema y de las consultas las columnas sensibles (correo, teléfono, cédula, contraseña, etc., en ES/EN), bloquea `SELECT *` sobre tablas que las tengan y enmascara en los resultados correos, tarjetas (validadas por Luhn), SSN, IPv4 y patrones propios. Modo `"mask"` para consultarlas enmascaradas. Ideal porque los datos viajan a OpenAI/Gemini.
+- **Esquema enriquecido** — `describe_table` devuelve tipos completos, nulabilidad, valores por defecto, comentarios de tabla y columna, índices, claves foráneas, filas aproximadas y tamaño; `list_tables` incluye `table_count` y `column_count` exactos (el modelo no cuenta de memoria).
+- **`run_query` más guiado** — Devuelve `execution_ms`; su descripción y el prompt incluyen reglas de fechas ("últimos N meses" = N periodos completos), agregar en SQL y no inventar filtros.
+- **Streaming (`agent.askStream`)** — La respuesta se escribe poco a poco, con eventos `status` (avance legible), `tool_start`/`tool_end`, `text` y `done`. OpenAI (Responses API) y Gemini (`streamGenerateContent`) lo hacen nativamente; un proveedor propio sin `completeStream` entrega la respuesta de una vez. Se cancela con `break` o `signal: AbortSignal`. `cyber-mysql-openai-ask` escribe en vivo (`--no-stream` para desactivarlo). Ejemplo con SSE: `examples/agent-5-streaming.ts`.
+- **Cachés** (portadas del módulo clásico, ahora seguras para multi-tenant) — esquema (300 s) y resultados de `run_query` (60 s, clave = SQL final con vistas del tenant, se vacía al ejecutar cambios). `cache: false` para desactivar; `agent.clearCaches()`.
+- **Estadísticas, historial y costo estimado** — `agent.getStats()`, `agent.getHistory()`, `result.ms`, `result.usage.estimatedCostUsd` (solo con precio conocido o `pricing` propio; no se inventa). Idioma por pregunta (`ask(texto, { language })`).
+- **Wizard de configuración (`npx cyber-mysql-openai-init`)** — Pregunta por tu negocio (tipo, descripción, glosario, reglas, tablas/columnas privadas, datos personales, proveedor y modelo, preguntas frecuentes, cambios con aprobación) y genera la configuración en **JSON o TypeScript** (a elección), un `.env` de ejemplo (nunca pide ni escribe claves), `cyber-agent.evals.json` y un `ASISTENTE.md` con lo decidido y lo que falta. Plantillas por industria (comercio, restaurante, clínica, SaaS, genérico). `--analyze` lee solo nombres de tablas y columnas para sugerir qué ocultar y qué códigos documentar. Modo no interactivo con `--yes --answers`.
+- **Configuración por archivo JSON** — `loadConfigFile()` / `buildConfigFromFile()`; el CLI MCP acepta `--config`; nuevo CLI `cyber-mysql-openai-ask` para probar desde consola (una pregunta o chat). El archivo rechaza claves y contraseñas: salen del entorno.
+- **Documentación** — Tabla de modelos por proveedor y orden de impacto para mejorar respuestas; escalera de ejemplos `examples/agent-1-basico.ts` … `agent-4-avanzado.ts`.
+- **Políticas de prompt opcionales** — Las reglas que dependen del criterio del negocio (eficiencia, periodos completos, ids internos) pasaron a `prompts.defaultPolicies` / `prompts.policies`; el prompt base solo conserva las reglas esenciales. Ejemplos de los prompts antiguos neutralizados (sin `$` ni nombres de producto).
+- **Evaluación de prompts** — `scripts/eval-agent.js` corre un set de preguntas con su respuesta correcta en SQL (`truthSql`) y marca ✅/❌, para madurar el contexto con datos. `scripts/try-agent.js` para pruebas manuales.
+- **Guía** — [docs/guia-asistente.md](docs/guia-asistente.md): cómo adaptarlo a cualquier negocio, referencia de opciones, recetas, rendimiento por modelo y ciclo de mejora.
+- **Prompts configurables** — `prompts.system` (con `{{variables}}`), `prompts.extraRules`, `prompts.assistantName`, `context.customInstructions`, español e inglés.
+
+### Changed
+
+- **Node.js 18 o superior** — Requerido por el SDK de MCP (`engines.node >= 18`).
+- Nuevas dependencias: `@modelcontextprotocol/sdk`, `zod`, `node-sql-parser`.
+
+### Migration
+
+Sin breaking changes en `CyberMySQLOpenAI`. Lo nuevo es aditivo (`CyberAgent`, `CyberMcpServer`). Solo necesitas Node 18+.
+
+```ts
+import { CyberAgent } from "cyber-mysql-openai";
+const agent = new CyberAgent({ database, ai: { provider: "openai", apiKey } });
+const { answer } = await agent.ask("¿Cuántos pedidos hubo hoy?");
+```
+
 ## [0.4.2] - 2026-10-10
 
 ### Docs
