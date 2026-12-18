@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { buildConfigFromFile, loadConfigFile } from "../../src/assistant/configFile";
@@ -106,5 +106,13 @@ describe("loadConfigFile", () => {
     writeFileSync(join(dir, "bad.json"), "{nope");
     expect(() => loadConfigFile(join(dir, "bad.json"), env)).toThrow(/not valid JSON/);
     expect(() => buildConfigFromFile({}, { GEMINI_API_KEY: "k" } as NodeJS.ProcessEnv)).toThrow(/Database name/);
+  });
+});
+
+describe("PACKAGE_VERSION", () => {
+  it("matches package.json (it is what the MCP handshake reports)", () => {
+    const { PACKAGE_VERSION } = require("../../src/assistant/version");
+    expect(PACKAGE_VERSION).toBe(JSON.parse(readFileSync(join(__dirname, "..", "..", "package.json"), "utf8")).version);
+    expect(PACKAGE_VERSION).toMatch(/^\d+\.\d+\.\d+/);
   });
 });

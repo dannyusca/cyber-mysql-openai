@@ -16,6 +16,7 @@ import { buildManual } from "./manual";
 import { buildInstructions } from "./instructions";
 import { isApproval, matchesPhrase } from "./approval";
 import { TtlCache, estimateCostUsd } from "./cache";
+import { PACKAGE_VERSION } from "./version";
 import type {
   AIProvider,
   AskEvent,
@@ -29,7 +30,7 @@ import type {
   ToolUsed,
 } from "./types";
 
-const VERSION = "0.5.0";
+const VERSION = PACKAGE_VERSION;
 const MAX_MESSAGE_CHARS = 4000;
 const HISTORY_MESSAGE_CHARS = 4000;
 const CONVERSATION_TTL_MS = 60 * 60 * 1000;

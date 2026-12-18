@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2] - 2026-12-18
+
+### Fixed
+
+- **El saludo del servidor MCP reportaba siempre la versión `0.5.0`** (estaba escrita a mano en el código). Ahora se lee del `package.json` del paquete, así que clientes como Claude o Cursor ven la versión real.
+
+### Documentation
+
+- **Guía de despliegue del servidor MCP**: levantarlo en tu servidor con token, HTTPS con nginx, conexión desde Claude Code, Cursor, Gemini CLI y Claude Desktop (`mcp-remote`), y comprobación con `curl`. Está en el README (EN/ES) y en `docs/guia-asistente.md`.
+- Gemini funciona sin instalar `@google/genai` (HTTPS directo); el paquete solo hace falta con `api: "interactions"`. Los READMEs decían lo contrario.
+
 ## [0.5.1] - 2026-12-18
 
 ### Security
