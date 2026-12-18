@@ -71,7 +71,7 @@ describe("generated files", () => {
     expect(es).toContain("`sessions`");
     expect(es).toContain("access.redact");
     expect(es).toContain("npx -p cyber-mysql-openai cyber-mysql-openai-ask"); // npx sin instalar necesita -p
-    expect(es).toContain('"-p", "cyber-mysql-openai", "cyber-mysql-openai-mcp"');
+    expect(es).toMatch(/"-p",\s+"cyber-mysql-openai",\s+"cyber-mysql-openai-mcp"/);
     const en = renderGuide(normalizeAnswers({ language: "en" }), analysis);
     expect(en).toContain("What is left to answer better");
   });
