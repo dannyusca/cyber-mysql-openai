@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Security
 
-- **Vulnerabilidades de dependencias corregidas (`npm audit`: 0).** `zod` 3.25 → **4.6** (denegación de servicio por memoria al validar colecciones enormes, GHSA-mrhx-c7xc-m3w5), `openai` 5 → **6** (necesario para aceptar zod 4; se evitó la 7 porque exige Node 22) y `cross-spawn` (inyección de comandos en Windows, vía el SDK de MCP). Para las dependencias de desarrollo (`glob` y `minimatch`, usados por Jest) se fijaron versiones corregidas con `overrides`.
+- **Vulnerabilidades de dependencias corregidas (`npm audit`: 0).** `zod` 3.25 → **4.6** (denegación de servicio por memoria al validar colecciones enormes, GHSA-mrhx-c7xc-m3w5), `openai` 5 → **6** (necesario para aceptar zod 4; se evitó la 7 porque exige Node 22) y `cross-spawn` (inyección de comandos en Windows, vía el SDK de MCP). **`mysql2` 3.24 → 3.27** (inyección SQL crítica, SNYK-JS-MYSQL2-23188839, corregida desde la 3.25.0). Para las dependencias de desarrollo (`glob` y `minimatch`, usados por Jest) se fijaron versiones corregidas con `overrides`.
 
 ### Fixed
 
